@@ -35,7 +35,13 @@ async function run() {
         createdAt: new Date(),
       };
 
-      // error handling 
+      // get api for display jobs
+      app.get("/api/jobs", async (req, res) => {
+        const result = await jobsCollection.find().toArray();
+        res.send(result);
+      });
+
+      // error handling
       try {
         const result = await jobsCollection.insertOne(jobData);
         res.status(201).json({
