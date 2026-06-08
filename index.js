@@ -1,4 +1,4 @@
-const { MongoClient, ServerApiVersion } = require("mongodb");
+const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
@@ -26,6 +26,7 @@ async function run() {
     // db collection
     const db = client.db("hire-loop");
     const jobsCollection = db.collection("jobs");
+    const usersCollection = db.collection("user");
 
     // create new job api
     app.post("/api/jobs", async (req, res) => {
@@ -38,6 +39,14 @@ async function run() {
       // get api for display jobs
       app.get("/api/jobs", async (req, res) => {
         const result = await jobsCollection.find().toArray();
+        res.send(result);
+      });
+
+      // get specific jobs or job details page
+      app.get("/api/jobs/:id", async (req, res) => {
+        const id = req.params.id;
+        const query = { _id: new ObjectId(id) };
+        const result = await jobsCollection.findOne(query);
         res.send(result);
       });
 
